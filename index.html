@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AQT Web Design</title>
+<meta name="claude:search" content="One-page portfolio site for AQT Web Design, a small studio that builds websites for shops and local businesses. Visitors see a layered hero, a sideways-scrolling work reel whose glow changes colour per project, priced plans that prefill a booking form, and an email-or-text booking section. Editorial look: white page, black serif headlines, one cobalt accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident studio front page, calm except one moment
+   IDEA   a magazine feature: huge headline, page proofs layered on the desk
+   PICTURE layered proofs of a client site (back field, desktop proof, phone proof, order slip) that drift apart on scroll
+   COLOUR white ground, near-black ink, one cobalt accent; project colours only inside the work reel
+   TYPE   Fraunces 600 display + Schibsted Grotesk text
+   LAYOUT laptop: headline across the top, pitch left and proofs right beneath; phone: headline, pitch, button, proof, picture */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e13);--ink:light-dark(#111114,#f1f1f4);--soft:light-dark(#55565e,#a9aab4);--rule:light-dark(#dcdce2,#2a2b33);--surf:light-dark(#f4f4f7,#16171e);--acc:light-dark(#2436f2,#8592ff);--acc-ink:light-dark(#ffffff,#0d0e13);--ease:cubic-bezier(.23,1,.32,1);--disp:"Fraunces",Georgia,"Times New Roman",serif;--text:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.03em;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}
+.band{padding:clamp(64px,10vw,140px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--acc);color:var(--acc-ink);font:600 16px/1 var(--text);text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease),background-color 200ms ease}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:color-mix(in srgb,var(--acc) 86%,var(--ink))}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.note{font-size:14px;color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mark{font:600 22px/1 var(--disp);letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.mark span{font:500 14px/1 var(--text);letter-spacing:0;color:var(--soft);margin-left:6px}
+.nav .links{display:flex;gap:22px}
+.nav .links a{text-decoration:none;font-size:15px;color:var(--soft);padding:12px 0}
+.nav .links a:hover{color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width:760px){.nav .links{display:none}.mark span{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:clamp(20px,3vw,40px) clamp(24px,4vw,56px);min-height:calc(100svh - 64px);padding:clamp(16px,3vw,40px) max(5vw,16px) clamp(24px,4vw,48px);max-width:1440px;margin:0 auto}
+.hero h1{grid-column:1;align-self:start;font-size:clamp(46px,8.6vw,138px);line-height:.94;letter-spacing:-.04em;max-width:11ch}
+.hero .copy{align-self:end;display:grid;gap:22px;justify-items:start;padding-bottom:8px}
+.hero .pitch{font-size:clamp(17px,1.5vw,20px);max-width:34ch}
+.proof{text-wrap:pretty;font-size:15px;color:var(--soft);max-width:36ch;padding-top:16px;border-top:1px solid var(--rule)}
+.stage{position:relative;min-height:300px;grid-column:2;grid-row:1/3}
+.layer{position:absolute;will-change:transform}
+.l-field{inset:6% 0 0 18%;background:var(--acc)}
+.l-win{left:4%;top:12%;width:74%;aspect-ratio:16/10.4;box-shadow:0 18px 40px -18px rgba(10,12,40,.45)}
+.l-phone{right:3%;bottom:-2%;width:23%;aspect-ratio:9/18.5;box-shadow:0 18px 36px -14px rgba(10,12,40,.5)}
+.l-slip{left:0;bottom:6%;width:min(250px,40%);box-shadow:0 12px 28px -12px rgba(10,12,40,.45)}
+.l-win svg,.l-phone svg{width:100%;height:100%}
+.slip{background:#fff;color:#111114;border-radius:12px;padding:12px 14px;display:grid;gap:2px;font-size:13px;line-height:1.35}
+.slip b{font-size:14px;display:flex;align-items:center;gap:8px}
+.slip b::before{content:"";width:8px;height:8px;border-radius:50%;background:#2436f2}
+.slip span{color:#55565e}
+@media (max-width:760px){
+ .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0;gap:20px}
+ .hero .copy{gap:18px}
+ .stage{grid-column:1;grid-row:auto;height:min(78vw,340px);min-height:0;margin-top:6px}
+ .l-slip{width:52%}
+ .slip{font-size:11px;padding:9px 11px}
+ .slip b{font-size:12px}
+}
+
+/* statement */
+.statement{padding-block:clamp(90px,16vw,220px)}
+.statement p.big{font:500 clamp(34px,6.2vw,96px)/1.04 var(--disp);letter-spacing:-.035em;max-width:15ch}
+.statement .ln{display:block}
+.statement .after{margin-top:clamp(28px,4vw,48px);margin-left:auto;max-width:30ch;font-size:clamp(17px,1.5vw,20px);color:var(--soft)}
+.js .statement .ln{opacity:.14}
+
+/* work */
+.work{position:relative}
+.work-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.glow{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(closest-side at 62% 55%,var(--g,#e08a1e),transparent);opacity:.42}
+:root[data-theme=dark] .glow{opacity:.3}
+.track{position:relative;display:flex;gap:clamp(20px,3vw,40px);padding:0 max(5vw,16px);will-change:transform}
+.intro{flex:0 0 min(360px,78vw);align-self:center;display:grid;gap:16px}
+.intro h2{font-size:clamp(40px,5.4vw,80px)}
+.proj{flex:0 0 min(56vw,calc((100svh - 300px) * 1.6));display:grid;gap:18px;margin:0}
+.proj .shot{border-radius:14px;overflow:hidden;box-shadow:0 22px 50px -26px rgba(10,12,40,.55)}
+.proj .shot svg{width:100%;height:auto}
+.proj figcaption{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:6px 28px;align-items:baseline}
+.proj h3{font-size:clamp(26px,2.8vw,40px)}
+.proj .kind{font-size:15px;color:var(--soft);grid-column:1}
+.proj .what{grid-column:2;grid-row:1/3;color:var(--soft);font-size:16px}
+@media (max-width:760px){
+ .proj{flex-basis:84vw}
+ .proj figcaption{grid-template-columns:minmax(0,1fr)}
+ .proj .what{grid-column:1;grid-row:auto}
+}
+
+/* services */
+.svc h2,.calm h2{font-size:clamp(38px,5vw,72px);margin-bottom:clamp(28px,4vw,56px)}
+.plans{border-top:1px solid var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(200px,3fr);gap:12px 40px;align-items:center;padding:clamp(22px,3vw,36px) 0;border-bottom:1px solid var(--rule)}
+.plan h3{font-size:clamp(28px,3vw,44px)}
+.plan p{color:var(--soft);max-width:46ch}
+.price{min-height:56px;padding:0 24px;font-size:18px;white-space:nowrap;justify-self:end;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.price::after{content:"\2192";transition:transform 200ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.price:hover{background:var(--acc);color:var(--acc-ink);box-shadow:none}.price:hover::after{transform:translateX(3px)}}
+.plan.feature .price{background:var(--acc);color:var(--acc-ink);box-shadow:none}
+@media (max-width:760px){.plan{grid-template-columns:minmax(0,1fr)}.price{justify-self:start}}
+
+/* calm sections */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+.steps div{border-top:1px solid var(--ink);padding-top:18px;display:grid;gap:10px;align-content:start}
+.steps h3{font-size:28px}
+.steps p{color:var(--soft);font-size:16px}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px);background:var(--surf)}
+.quotes blockquote{margin:0;display:grid;gap:18px;align-content:start}
+.quotes blockquote p{font:500 clamp(22px,2.3vw,32px)/1.25 var(--disp);letter-spacing:-.02em}
+.quotes cite{font-style:normal;font-size:15px;color:var(--soft)}
+.tq{background:var(--surf)}
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end}
+.about p.big{font:500 clamp(30px,3.6vw,52px)/1.1 var(--disp);letter-spacing:-.03em}
+.about .side{display:grid;gap:16px;color:var(--soft)}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.quotes,.about{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.js .fade{opacity:0;transform:translateY(18px);transition:opacity 900ms var(--ease),transform 900ms var(--ease)}
+.js .fade.in{opacity:1;transform:none}
+
+/* booking */
+.book{background:var(--acc);color:var(--acc-ink)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:start}
+.book h2{font-size:clamp(44px,6vw,96px);margin-bottom:24px}
+.book .lede{font-size:clamp(17px,1.5vw,20px);max-width:32ch;margin-bottom:32px}
+.contact{display:grid;gap:14px;font-size:17px}
+.contact div{display:grid;gap:2px}
+.contact span{font-size:14px;opacity:.8}
+.contact a{font:600 clamp(20px,2vw,26px)/1.2 var(--disp);letter-spacing:-.01em;text-decoration:none;overflow-wrap:anywhere}
+.contact a:hover{text-decoration:underline}
+.book .note{color:inherit;opacity:.8;margin-top:24px}
+form{background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,36px);display:grid;gap:18px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label,legend{font-size:15px;font-weight:500;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px/1.4 var(--text);color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);border-radius:10px;padding:12px 14px;min-height:48px;transition:border-color 160ms ease,box-shadow 300ms ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+textarea{min-height:120px;resize:vertical}
+#f-err:empty{display:none}
+select.flash{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 45%,transparent);border-color:var(--acc)}
+fieldset{border:0;padding:0;margin:0}
+.seg{display:flex;gap:8px}
+.seg label{margin:0;flex:1}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid var(--rule);border-radius:10px;cursor:pointer;font-weight:500;transition:background-color 160ms ease,border-color 160ms ease}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+form .btn{width:100%;min-height:56px;font-size:17px}
+.done{display:grid;gap:12px;padding:18px;border-radius:12px;background:var(--surf)}
+.done[hidden]{display:none}
+.done .acts{display:flex;flex-wrap:wrap;gap:10px}
+.done .acts .btn{width:auto;min-height:48px;font-size:15px}
+.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media (max-width:860px){.book .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;padding:28px max(5vw,16px);font-size:15px;color:var(--soft)}
+footer a{text-decoration:none}
+
+/* reduced motion: everything visible, no pin, no parallax */
+.rm .statement .ln{opacity:1}
+.rm .work{height:auto!important}
+.rm .work-stage{position:relative;height:auto;display:block;padding:clamp(64px,10vw,140px) 0}
+.rm .glow{display:none}
+.rm .track{flex-direction:column;transform:none!important;gap:56px}
+.rm .proj{flex-basis:auto;max-width:880px}
+.rm .fade{opacity:1;transform:none;transition:none}
+</style>
+</head>
+<body>
+<a class="sr" href="#book">Skip to booking</a>
+<nav class="nav" aria-label="Main">
+ <a class="mark" href="#top">AQT<span>Web Design</span></a>
+ <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a></div>
+ <a class="btn" href="#book">Book a reservation</a>
+</nav>
+
+<header class="hero" id="top">
+ <h1>Websites that open the door.</h1>
+ <div class="copy">
+  <p class="pitch">AQT Web Design builds websites for shops and local businesses, and takes on the custom jobs other studios turn down.</p>
+  <a class="btn" href="#book">Book a reservation</a>
+  <p class="proof">Designed and built by one studio, start to finish. Fast on phones, easy to update, and yours to keep.</p>
+ </div>
+ <div class="stage" aria-hidden="true">
+  <div class="layer l-field" data-x="0" data-y="-.10"></div>
+  <div class="layer l-win" data-x="-.02" data-y="-.03">
+   <svg viewBox="0 0 640 416" preserveAspectRatio="xMidYMid slice"><rect width="640" height="416" fill="#fbf6ee"/><rect width="640" height="30" fill="#ece5d9"/><circle cx="18" cy="15" r="5" fill="#d4c9b8"/><circle cx="34" cy="15" r="5" fill="#d4c9b8"/><circle cx="50" cy="15" r="5" fill="#d4c9b8"/><rect x="200" y="8" width="240" height="14" rx="7" fill="#f8f3ea"/><text x="320" y="19" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="9" fill="#8a7f6e">hollowoak.example</text><text x="36" y="62" font-family="Fraunces,serif" font-weight="600" font-size="17" fill="#3a2a17">Hollow Oak</text><text x="604" y="62" text-anchor="end" font-family="Schibsted Grotesk,sans-serif" font-size="11" fill="#6b5a44">Menu   Hours   Order</text><text font-family="Fraunces,serif" font-weight="600" font-size="38" fill="#2b1e10"><tspan x="36" y="140">Bread, out of</tspan><tspan x="36" y="184">the oven by</tspan><tspan x="36" y="228">seven.</tspan></text><text x="36" y="262" font-family="Schibsted Grotesk,sans-serif" font-size="12" fill="#6b5a44">Sourdough, rye and morning buns. Order by 9pm.</text><rect x="36" y="284" width="138" height="36" rx="18" fill="#c8641e"/><text x="105" y="307" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="600" font-size="12" fill="#fff">Order for pickup</text><rect x="352" y="84" width="252" height="296" rx="10" fill="#e8a246"/><ellipse cx="478" cy="318" rx="104" ry="16" fill="#b9741f" opacity=".55"/><ellipse cx="478" cy="262" rx="98" ry="58" fill="#a8581c"/><path d="M380 262a98 58 0 0 1 196 0" fill="#c97a32"/><path d="M425 236q22-22 44 0M463 228q22-22 44 0M501 236q22-22 44 0" stroke="#f0c784" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="36" y="350" width="80" height="8" rx="4" fill="#e3d9c8"/><rect x="128" y="350" width="120" height="8" rx="4" fill="#e3d9c8"/></svg>
+  </div>
+  <div class="layer l-phone" data-x=".05" data-y=".07">
+   <svg viewBox="0 0 180 370" preserveAspectRatio="xMidYMid slice"><rect width="180" height="370" rx="22" fill="#111114"/><rect x="7" y="7" width="166" height="356" rx="17" fill="#fbf6ee"/><rect x="66" y="13" width="48" height="10" rx="5" fill="#111114"/><text x="20" y="46" font-family="Fraunces,serif" font-weight="600" font-size="12" fill="#3a2a17">Hollow Oak</text><rect x="17" y="58" width="146" height="110" rx="8" fill="#e8a246"/><ellipse cx="90" cy="125" rx="48" ry="28" fill="#a8581c"/><path d="M42 125a48 28 0 0 1 96 0" fill="#c97a32"/><path d="M64 112q11-11 22 0M86 108q11-11 22 0" stroke="#f0c784" stroke-width="4" fill="none" stroke-linecap="round"/><text font-family="Fraunces,serif" font-weight="600" font-size="17" fill="#2b1e10"><tspan x="20" y="196">Bread by</tspan><tspan x="20" y="216">seven.</tspan></text><rect x="20" y="230" width="140" height="28" rx="14" fill="#c8641e"/><text x="90" y="248" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="600" font-size="10" fill="#fff">Order for pickup</text><g font-family="Schibsted Grotesk,sans-serif" font-size="10" fill="#3a2a17"><text x="20" y="286">Sourdough</text><text x="160" y="286" text-anchor="end">$7</text><text x="20" y="308">Seeded rye</text><text x="160" y="308" text-anchor="end">$8</text><text x="20" y="330">Morning bun</text><text x="160" y="330" text-anchor="end">$4</text></g><path d="M20 294h140M20 316h140" stroke="#e3d9c8"/></svg>
+  </div>
+  <div class="layer l-slip" data-x="-.04" data-y="-.16"><div class="slip"><b>New pickup order</b><span>2 sourdough, 1 morning bun · 8:15am</span></div></div>
+ </div>
+</header>
+
+<section class="band statement" aria-label="What we fix">
+ <div class="wrap">
+  <p class="big"><span class="ln">Plenty of great shops</span> <span class="ln">have websites that</span> <span class="ln">make them look worse</span> <span class="ln">than they are.</span></p>
+  <p class="after">That is the gap we close: a site that shows people what you are like before they walk in.</p>
+ </div>
+</section>
+
+<section class="work" id="work" aria-label="Work">
+ <div class="work-stage">
+  <div class="glow"></div>
+  <div class="track" id="track">
+   <div class="intro">
+    <h2>Recent work</h2>
+    <p>Sites for bakeries, florists, barbers and repair shops. Each one built around how that business actually runs.</p>
+    <p class="note">Sample projects, shown as examples.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band svc" id="services" aria-labelledby="svc-h">
+ <div class="wrap">
+  <h2 id="svc-h">Services and prices</h2>
+  <div class="plans" id="plans"></div>
+  <p class="note" style="margin-top:20px">Sample plans and prices. Choose a price to start a booking with that plan.</p>
+ </div>
+</section>
+
+<section class="band calm" aria-labelledby="proc-h">
+ <div class="wrap">
+  <h2 id="proc-h" class="fade">How it goes</h2>
+  <div class="steps">
+   <div class="fade"><h3>Talk</h3><p>A short chat by email or text about your shop, your customers and what the site needs to do.</p></div>
+   <div class="fade"><h3>Sketch</h3><p>You get a written plan and a first design to react to. Changes are expected, not extra.</p></div>
+   <div class="fade"><h3>Build</h3><p>The site is built by hand, tested on real phones, and filled with your photos and words.</p></div>
+   <div class="fade"><h3>Launch</h3><p>It goes live on your domain. You get a walkthrough so you can update hours and prices yourself.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band tq" aria-labelledby="tq-h">
+ <div class="wrap">
+  <h2 id="tq-h" class="sr">What clients say</h2>
+  <div class="quotes">
+   <blockquote class="fade"><p>“Customers kept telling us they found the new site on their phone and came straight over. It finally looks like the shop.”</p><cite>Owner, independent bakery</cite></blockquote>
+   <blockquote class="fade"><p>“Booking used to happen over the counter and on scraps of paper. Now it happens on the site, and I can see the whole week.”</p><cite>Owner, neighbourhood barbershop</cite></blockquote>
+  </div>
+  <p class="note" style="margin-top:28px">Sample quotes. Replace with real client words before going live.</p>
+ </div>
+</section>
+
+<section class="band" id="about" aria-labelledby="about-h">
+ <div class="wrap about">
+  <div class="fade"><h2 id="about-h" class="sr">About</h2><p class="big">AQT is a small web studio. The person you talk to is the person who builds your site.</p></div>
+  <div class="side fade">
+   <p>Most of the work is websites for shops and local businesses: menus, bookings, small online stores, opening hours people can actually find.</p>
+   <p>Some of it is stranger. Order forms, staff rotas, a gift card checker. If it lives on a screen and helps your business, ask.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band book" id="book" aria-labelledby="book-h">
+ <div class="wrap">
+  <div>
+   <h2 id="book-h">Book a reservation</h2>
+   <p class="lede">Tell us about your business and pick a plan. We reply by email or text, whichever you prefer.</p>
+   <div class="contact">
+    <div><span>Email</span><a data-email href="#"></a></div>
+    <div><span>Text</span><a data-sms href="#"></a></div>
+   </div>
+   <p class="note">Email and text only, no calls. Sample address and number.</p>
+  </div>
+  <form id="form" novalidate>
+   <div class="row">
+    <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+    <div><label for="f-biz">Business</label><input id="f-biz" name="business" autocomplete="organization" required></div>
+   </div>
+   <div><label for="f-plan">Plan</label><select id="f-plan" name="plan"></select></div>
+   <fieldset>
+    <legend>Reply to me by</legend>
+    <div class="seg">
+     <label><input type="radio" name="via" value="email" checked><span>Email</span></label>
+     <label><input type="radio" name="via" value="text"><span>Text</span></label>
+    </div>
+   </fieldset>
+   <div><label for="f-reach" id="f-reach-l">Your email</label><input id="f-reach" name="reach" type="email" autocomplete="email" required></div>
+   <div><label for="f-msg">What do you need?</label><textarea id="f-msg" name="message" placeholder="A few lines about your shop and what the site should do."></textarea></div>
+   <p class="note" id="f-err" role="alert"></p>
+   <button class="btn" type="submit">Book a reservation</button>
+   <div class="done" id="done" hidden>
+    <p><b>Your request is written.</b> Send it from your own app, or copy it into any message to <span data-email-text></span>.</p>
+    <div class="acts"><a class="btn" id="send-main" href="#">Open email</a><a class="btn ghost" id="send-alt" href="#">Send as a text instead</a><button class="btn ghost" type="button" id="copy">Copy message</button></div>
+   </div>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <span>© 2026 AQT Web Design</span>
+ <span><a data-email href="#"></a> · <a data-sms href="#"></a></span>
+ <a href="#top">Back to top</a>
+</footer>
+
+<script>
+{
+// Edit these to your real details. Everything on the page reads from here.
+const CONTACT = { email: 'hello@example.com', sms: '+15550100147', smsLabel: '(555) 010-0147' };
+const PLANS = [
+ { name: 'Shopfront', price: '$950', what: 'A one-page site with your story, hours, location, photos and a clear way to get in touch. Live in about two weeks.' },
+ { name: 'High Street', price: '$2,400', what: 'Up to six pages plus one working feature: bookings, a menu you edit yourself, or online orders.', feature: true },
+ { name: 'Made to measure', price: 'From $4,500', what: 'Online stores, booking systems, staff tools or anything stranger. Scoped and priced together.' },
+ { name: 'Upkeep', price: '$45 / month', what: 'Hosting, backups, security updates and small edits each month, so the site stays fast and current.' }
+];
+const PROJECTS = [
+ { name: 'Hollow Oak Bakery', kind: 'Bakery · pickup orders', what: 'Daily menu, pickup ordering and opening hours a customer finds in two taps.', c: '#e08a1e', m: 'loaf' },
+ { name: 'Fern & Fold', kind: 'Florist · online shop', what: 'A small shop with same-day delivery slots chosen by postcode.', c: '#e0487a', m: 'flower' },
+ { name: 'Ironside Barbers', kind: 'Barbershop · booking', what: 'Chair-by-chair booking, with each barber’s week on one screen.', c: '#6c4bd6', m: 'pole' },
+ { name: 'Tidewater Bike Co.', kind: 'Bike shop · rentals and repairs', what: 'A rental calendar and repair quote form built around the workshop’s real week.', c: '#0e9c88', m: 'bike' }
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (h, t) => '#' + hex(h).map(v => Math.round(v + (255 - v) * t).toString(16).padStart(2, '0')).join('');
+const shade = (h, t) => '#' + hex(h).map(v => Math.round(v * (1 - t)).toString(16).padStart(2, '0')).join('');
+const clamp = v => Math.min(1, Math.max(0, v));
+
+// contact details
+for (const a of document.querySelectorAll('[data-email]')) { a.textContent = CONTACT.email; a.href = 'mailto:' + CONTACT.email; }
+for (const a of document.querySelectorAll('[data-sms]')) { a.textContent = CONTACT.smsLabel; a.href = 'sms:' + CONTACT.sms; }
+for (const s of document.querySelectorAll('[data-email-text]')) s.textContent = CONTACT.email;
+
+// project mockups: a browser frame with the shop's own colour and one motif
+const motif = (m, c) => {
+ const d = shade(c, .35), l = mix(c, .55);
+ if (m === 'loaf') return `<ellipse cx="300" cy="196" rx="70" ry="10" fill="${d}" opacity=".4"/><ellipse cx="300" cy="160" rx="66" ry="40" fill="${d}"/><path d="M234 160a66 40 0 0 1 132 0" fill="${shade(c, .15)}"/><path d="M262 144q14-14 28 0M288 138q14-14 28 0M314 144q14-14 28 0" stroke="${l}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ if (m === 'flower') return `<path d="M300 200V128M300 170q-22-6-30-24M300 160q20-4 28-22" stroke="${d}" stroke-width="5" fill="none" stroke-linecap="round"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${300 + 20 * Math.cos(a * Math.PI / 180)}" cy="${112 + 20 * Math.sin(a * Math.PI / 180)}" r="16" fill="${l}"/>`).join('')}<circle cx="300" cy="112" r="11" fill="${d}"/>`;
+ if (m === 'pole') return `<defs><clipPath id="pc"><rect x="282" y="78" width="36" height="120" rx="18"/></clipPath></defs><rect x="282" y="78" width="36" height="120" rx="18" fill="#fff"/><g clip-path="url(#pc)">${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M260 ${70 + i * 26}l80 -40v14l-80 40z" fill="${i % 2 ? d : l}"/>`).join('')}</g><rect x="276" y="70" width="48" height="12" rx="6" fill="${d}"/><rect x="276" y="194" width="48" height="12" rx="6" fill="${d}"/>`;
+ return `<circle cx="258" cy="168" r="30" fill="none" stroke="${d}" stroke-width="7"/><circle cx="342" cy="168" r="30" fill="none" stroke="${d}" stroke-width="7"/><path d="M258 168l28-46h40l16 46M286 122l14 46h-42M300 168l26-46M276 116h20M318 112h16" stroke="${l}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+};
+const shot = p => `<svg viewBox="0 0 400 250" role="img" aria-label="Homepage design for ${esc(p.name)}"><rect width="400" height="250" fill="${mix(p.c, .9)}"/><rect width="400" height="22" fill="${mix(p.c, .78)}"/><circle cx="14" cy="11" r="4" fill="#fff" opacity=".8"/><circle cx="26" cy="11" r="4" fill="#fff" opacity=".8"/><circle cx="38" cy="11" r="4" fill="#fff" opacity=".8"/><rect x="214" y="40" width="168" height="192" rx="8" fill="${p.c}"/>${motif(p.m, p.c)}<text x="22" y="54" font-family="Fraunces,serif" font-weight="600" font-size="12" fill="${shade(p.c, .6)}">${esc(p.name)}</text><rect x="22" y="80" width="150" height="16" rx="3" fill="${shade(p.c, .55)}"/><rect x="22" y="104" width="120" height="16" rx="3" fill="${shade(p.c, .55)}"/><rect x="22" y="134" width="160" height="6" rx="3" fill="${mix(p.c, .55)}"/><rect x="22" y="146" width="130" height="6" rx="3" fill="${mix(p.c, .55)}"/><rect x="22" y="170" width="86" height="24" rx="12" fill="${shade(p.c, .25)}"/></svg>`;
+document.getElementById('track').insertAdjacentHTML('beforeend', PROJECTS.map(p => `<figure class="proj" data-c="${p.c}"><div class="shot">${shot(p)}</div><figcaption><h3>${esc(p.name)}</h3><span class="kind">${esc(p.kind)}</span><p class="what">${esc(p.what)}</p></figcaption></figure>`).join(''));
+
+// plans: each price is a button that fills the booking form
+const label = p => `${p.name} · ${p.price}`;
+document.getElementById('plans').innerHTML = PLANS.map(p => `<div class="plan${p.feature ? ' feature' : ''}"><h3>${esc(p.name)}</h3><p>${esc(p.what)}</p><a class="btn price" href="#book" data-plan="${esc(label(p))}" aria-label="Book ${esc(p.name)}, ${esc(p.price)}">${esc(p.price)}</a></div>`).join('');
+const sel = document.getElementById('f-plan');
+sel.innerHTML = ['Not sure yet', ...PLANS.map(label)].map(v => `<option>${esc(v)}</option>`).join('');
+
+const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+if (rm) document.documentElement.classList.add('rm');
+
+document.addEventListener('click', e => {
+ const b = e.target.closest('[data-plan]');
+ if (!b) return;
+ e.preventDefault();
+ sel.value = b.dataset.plan;
+ document.getElementById('book').scrollIntoView({ behavior: rm ? 'auto' : 'smooth' });
+ document.getElementById('f-name').focus({ preventScroll: true });
+ sel.classList.add('flash');
+ setTimeout(() => sel.classList.remove('flash'), 1600);
+});
+
+// booking form: no server, so it writes the message and hands it to email or SMS
+const form = document.getElementById('form'), reach = document.getElementById('f-reach'), reachL = document.getElementById('f-reach-l'), err = document.getElementById('f-err');
+form.addEventListener('change', e => {
+ if (e.target.name !== 'via') return;
+ const text = e.target.value === 'text';
+ reach.type = text ? 'tel' : 'email';
+ reach.autocomplete = text ? 'tel' : 'email';
+ reachL.textContent = text ? 'Your mobile number' : 'Your email';
+});
+let message = '';
+form.addEventListener('submit', e => {
+ e.preventDefault();
+ const f = new FormData(form), via = f.get('via');
+ const bad = [...form.querySelectorAll('[required]')].find(el => !el.value.trim() || !el.checkValidity() || (el === reach && via === 'text' && reach.value.replace(/\D/g, '').length < 7));
+ if (bad) { err.textContent = `Please check: ${bad.labels[0].textContent.toLowerCase()}.`; bad.focus(); return; }
+ err.textContent = '';
+ message = `Reservation request\nName: ${f.get('name')}\nBusiness: ${f.get('business')}\nPlan: ${f.get('plan')}\nReply by ${via}: ${f.get('reach')}\n\n${f.get('message') || ''}`.trim();
+ const subject = encodeURIComponent(`Reservation: ${f.get('business')} (${f.get('plan')})`), body = encodeURIComponent(message);
+ const mail = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`, sms = `sms:${CONTACT.sms}?&body=${body}`;
+ const main = document.getElementById('send-main'), alt = document.getElementById('send-alt');
+ main.href = via === 'text' ? sms : mail; main.textContent = via === 'text' ? 'Open messages' : 'Open email';
+ alt.href = via === 'text' ? mail : sms; alt.textContent = via === 'text' ? 'Send as an email instead' : 'Send as a text instead';
+ const done = document.getElementById('done');
+ done.hidden = false;
+ main.focus();
+});
+document.getElementById('copy').addEventListener('click', async e => {
+ try { await navigator.clipboard.writeText(message); e.target.textContent = 'Copied'; }
+ catch { e.target.textContent = 'Copy failed, select the text manually'; }
+});
+
+// calm fade-ins
+const fadeObs = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); fadeObs.unobserve(x.target); } }), { rootMargin: '0px 0px -10% 0px' });
+document.querySelectorAll('.fade').forEach((el, i) => { el.style.transitionDelay = (el.parentElement.classList.contains('steps') || el.parentElement.classList.contains('quotes') ? [...el.parentElement.children].indexOf(el) * 70 : 0) + 'ms'; fadeObs.observe(el); });
+
+if (!rm) {
+ const hero = document.querySelector('.hero'), layers = [...document.querySelectorAll('.layer')];
+ const lines = [...document.querySelectorAll('.statement .ln')];
+ const work = document.getElementById('work'), stage = work.querySelector('.work-stage'), track = document.getElementById('track'), glow = work.querySelector('.glow');
+ const cards = [...track.querySelectorAll('.proj')], cols = cards.map(c => hex(c.dataset.c));
+ let dist = 0, lastW = 0, ticking = false;
+
+ const size = () => {
+  if (innerWidth === lastW) return; // ignore mobile toolbar height jitter
+  lastW = innerWidth;
+  const last = cards[cards.length - 1];
+  dist = Math.max(0, last.offsetLeft + last.offsetWidth + parseFloat(getComputedStyle(track).paddingLeft) - stage.clientWidth);
+  work.style.height = stage.clientHeight + dist + 'px';
+  frame();
+ };
+ const frame = () => {
+  ticking = false;
+  const vh = innerHeight, y = scrollY;
+  if (y < hero.offsetHeight + 200) {
+   const p = clamp(y / hero.offsetHeight), s = hero.offsetHeight;
+   for (const l of layers) l.style.transform = `translate3d(${l.dataset.x * s * p}px,${l.dataset.y * s * p}px,0)`;
+  }
+  for (const l of lines) {
+   const p = clamp((vh * .82 - l.getBoundingClientRect().top) / (vh * .28));
+   l.style.opacity = .14 + .86 * p;
+  }
+  const r = work.getBoundingClientRect();
+  if (r.top < vh && r.bottom > 0) {
+   const p = clamp(-r.top / (work.offsetHeight - stage.clientHeight || 1));
+   track.style.transform = `translate3d(${-p * dist}px,0,0)`;
+   // glow lands on each project's exact colour as the reel passes it
+   const f = p * (cards.length - 1), i = Math.floor(f), t = f - i;
+   const a = cols[i], b = cols[Math.min(cards.length - 1, i + 1)];
+   glow.style.setProperty('--g', `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(',')})`);
+  }
+ };
+ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+ addEventListener('resize', size);
+ document.fonts.ready.then(() => { lastW = 0; size(); });
+ size();
+}
+}
+</script>
+</body>
+</html>
